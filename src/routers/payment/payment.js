@@ -25,8 +25,15 @@ async function forwardRequest(ctx, method, path) {
   const result = await axios.request(config);
   return result.data;
 }
+
 router.post("/create_mambership_plan_order",async (ctx) => {
   let res =  await forwardRequest(ctx, "POST", "create_mambership_plan_order")
+  return ctx.body = res;
+})
+
+//create_point_purchase_order
+router.post("/create_point_purchase_order",async (ctx) => {
+  let res =  await forwardRequest(ctx, "POST", "create_point_purchase_order")
   return ctx.body = res;
 })
 
